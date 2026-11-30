@@ -9,9 +9,11 @@ import {
   checkmarkCircle,
   footsteps,
   heart,
+  laptopOutline,
   location,
   notifications,
   people,
+  phonePortrait,
   play,
   refresh,
   shieldCheckmark,
@@ -38,15 +40,24 @@ export class InicioPage {
    * Va como signal porque el proyecto corre sin zone.js: un booleano suelto
    * no repintaría la vista al cambiar.
    */
-  videoActivo = signal(false);
+  videoAppActivo = signal(false);
 
   /**
-   * Miniatura del video. Si el video no tiene la de alta resolución, el
-   * `error` de la imagen la cambia por la estándar para no dejar el póster
-   * vacío.
+   * Miniatura del video de la app. Si el video no tiene la de alta
+   * resolución, el `error` de la imagen la cambia por la estándar para no
+   * dejar el póster vacío.
    */
-  miniatura = 'https://i.ytimg.com/vi/8StE-gyXxBA/maxresdefault.jpg';
-  private readonly miniaturaEstandar = 'https://i.ytimg.com/vi/8StE-gyXxBA/hqdefault.jpg';
+  miniaturaApp = 'https://i.ytimg.com/vi/8StE-gyXxBA/maxresdefault.jpg';
+  private readonly miniaturaAppEstandar = 'https://i.ytimg.com/vi/8StE-gyXxBA/hqdefault.jpg';
+
+  /**
+   * El segundo video, el de la página web. Va con su propio estado y su
+   * propia miniatura: así se carga solo el que se reproduce, y tocar play
+   * en uno no arranca el otro.
+   */
+  videoWebActivo = signal(false);
+  miniaturaWeb = 'https://i.ytimg.com/vi/pPz0smWILCQ/maxresdefault.jpg';
+  private readonly miniaturaWebEstandar = 'https://i.ytimg.com/vi/pPz0smWILCQ/hqdefault.jpg';
 
   constructor() {
     addIcons({
@@ -56,9 +67,11 @@ export class InicioPage {
       checkmarkCircle,
       footsteps,
       heart,
+      laptopOutline,
       location,
       notifications,
       people,
+      phonePortrait,
       play,
       refresh,
       shieldCheckmark,
@@ -67,12 +80,20 @@ export class InicioPage {
   }
 
   abrirVideo(): void {
-    this.videoActivo.set(true);
+    this.videoAppActivo.set(true);
+  }
+
+  abrirVideoWeb(): void {
+    this.videoWebActivo.set(true);
   }
 
   /** Segunda calidad de miniatura, por si la grande no existe. */
   miniaturaAlterna(): void {
-    this.miniatura = this.miniaturaEstandar;
+    this.miniaturaApp = this.miniaturaAppEstandar;
+  }
+
+  miniaturaWebAlterna(): void {
+    this.miniaturaWeb = this.miniaturaWebEstandar;
   }
 
   /**

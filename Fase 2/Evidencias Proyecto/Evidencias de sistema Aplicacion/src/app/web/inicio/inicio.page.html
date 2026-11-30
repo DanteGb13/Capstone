@@ -366,37 +366,84 @@
           <p>Tres minutos para entender cómo SiempreCerca acompaña a tu familia.</p>
         </header>
 
-        <figure class="inicio-video-caja">
-          @if (!videoActivo()) {
-            <button
-              type="button"
-              class="inicio-video-poster"
-              (click)="abrirVideo()"
-              aria-label="Reproducir el video de presentación de SiempreCerca">
-              <img
-                [src]="miniatura"
-                alt="Miniatura del video de presentación"
-                (error)="miniaturaAlterna()" />
-              <span class="inicio-video-play">
-                <ion-icon name="play"></ion-icon>
-              </span>
-            </button>
-          } @else {
-            <iframe
-              class="inicio-video-iframe"
-              src="https://www.youtube-nocookie.com/embed/8StE-gyXxBA?autoplay=1&rel=0"
-              title="Video de presentación de SiempreCerca"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen
-              loading="lazy"></iframe>
-          }
+        <!-- Dos videos, uno por cada pantalla: el de la app se ve en el
+             celular y el de la web en el computador. Cada uno con su propio
+             póster, así se carga solo el que se reproduce. -->
+        <div class="inicio-videos">
 
-          <figcaption>
-            <a href="https://youtu.be/8StE-gyXxBA" target="_blank" rel="noopener">
-              Ver el video en YouTube
-            </a>
-          </figcaption>
-        </figure>
+          <figure class="inicio-video-caja">
+            <figcaption class="inicio-video-titulo">
+              <ion-icon name="phone-portrait"></ion-icon>
+              La app en el celular
+            </figcaption>
+
+            @if (!videoAppActivo()) {
+              <button
+                type="button"
+                class="inicio-video-poster"
+                (click)="abrirVideo()"
+                aria-label="Reproducir el video de cómo funciona la app de SiempreCerca">
+                <img
+                  [src]="miniaturaApp"
+                  alt="Miniatura del video de cómo funciona la app"
+                  (error)="miniaturaAlterna()" />
+                <span class="inicio-video-play">
+                  <ion-icon name="play"></ion-icon>
+                </span>
+              </button>
+            } @else {
+              <iframe
+                class="inicio-video-iframe"
+                src="https://www.youtube.com/embed/8StE-gyXxBA?autoplay=1&rel=0"
+                title="Video de cómo funciona la app de SiempreCerca"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                loading="lazy"></iframe>
+            }
+
+            <div class="inicio-video-pie">
+              <span>Cómo la usa el adulto mayor y qué ve el cuidador.</span>
+              <a href="https://youtu.be/8StE-gyXxBA" target="_blank" rel="noopener">Ver en YouTube</a>
+            </div>
+          </figure>
+
+          <figure class="inicio-video-caja">
+            <figcaption class="inicio-video-titulo">
+              <ion-icon name="laptop-outline"></ion-icon>
+              La página web
+            </figcaption>
+
+            @if (!videoWebActivo()) {
+              <button
+                type="button"
+                class="inicio-video-poster"
+                (click)="abrirVideoWeb()"
+                aria-label="Reproducir el video de la página web de SiempreCerca">
+                <img
+                  [src]="miniaturaWeb"
+                  alt="Miniatura del video de la página web"
+                  (error)="miniaturaWebAlterna()" />
+                <span class="inicio-video-play">
+                  <ion-icon name="play"></ion-icon>
+                </span>
+              </button>
+            } @else {
+              <iframe
+                class="inicio-video-iframe"
+                src="https://www.youtube.com/embed/pPz0smWILCQ?autoplay=1&rel=0"
+                title="Video de la página web de SiempreCerca"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                loading="lazy"></iframe>
+            }
+
+            <div class="inicio-video-pie">
+              <span>La portada, la descarga y los planes desde el computador.</span>
+              <a href="https://youtu.be/pPz0smWILCQ" target="_blank" rel="noopener">Ver en YouTube</a>
+            </div>
+          </figure>
+
+        </div>
       </div>
     </section>
 
