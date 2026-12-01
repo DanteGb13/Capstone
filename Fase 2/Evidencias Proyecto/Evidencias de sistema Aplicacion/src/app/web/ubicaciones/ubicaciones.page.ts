@@ -1,6 +1,7 @@
 import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { IonContent, IonSpinner, IonIcon, IonModal } from '@ionic/angular';
 import { WebNav } from '../web-nav/web-nav';
 import { Vinculacion } from '../../services/Backend/vinculacion/vinculacion';
@@ -15,7 +16,7 @@ declare const L: any;
   selector: 'app-ubicaciones',
   templateUrl: 'ubicaciones.page.html',
   styleUrls: ['ubicaciones.page.scss'],
-  imports: [WebNav, IonContent, IonSpinner, IonIcon, IonModal, CommonModule, FormsModule],
+  imports: [WebNav, IonContent, IonSpinner, IonIcon, IonModal, CommonModule, FormsModule, RouterLink],
 })
 export class UbicacionesPage implements AfterViewInit, OnDestroy {
   personas: any[] = [];

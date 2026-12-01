@@ -113,6 +113,11 @@
     </section>
   </main>
 
+  <!--
+    El cartel de descarga. Antes estaba vacío: el botón "Para ver más"
+    abría este modal y se veía un cuadro blanco sin nada adentro, así que
+    no había forma de llegar a la app desde acá.
+  -->
   <ion-modal
     [isOpen]="mostrarModalDescarga"
     (didDismiss)="cerrarModalDescarga()"
@@ -126,6 +131,32 @@
           (click)="cerrarModalDescarga()">
           <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
         </button>
+
+        <div class="descarga-app-modal__cuerpo">
+          <span class="descarga-app-modal__icono">
+            <ion-icon name="download-outline" aria-hidden="true"></ion-icon>
+          </span>
+
+          <h2>Descarga la aplicación</h2>
+
+          <p>
+            Desde la web ves la ubicación de ahora. Para el detalle completo
+            —trayectos, historial y avisos— usá la app de SiempreCerca en tu
+            celular.
+          </p>
+
+          <!-- El mismo APK que ofrece la página de descarga. -->
+          <a class="descarga-app-modal__boton" href="assets/siempre-cerca.apk" download>
+            <ion-icon name="download-outline" aria-hidden="true"></ion-icon>
+            Descargar para Android
+          </a>
+
+          <a class="descarga-app-modal__link" routerLink="/descarga" (click)="cerrarModalDescarga()">
+            Ver la página de descarga
+          </a>
+
+          <small>Android 8.0 o superior</small>
+        </div>
       </div>
     </ng-template>
   </ion-modal>
